@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-023031-4330-ConsecutivePositiveIntegersHaveDistinctKempnerValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec",
+      "source": {
+        "revision": "c359d4b871aab73a3e190ffc232915417845e9b4",
+        "path": "README.md",
+        "sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838",
+        "authors": [
+          "Florentin Smarandache"
+        ],
+        "locator": "OEIS A099118, revision 10, lines 2 to 4, first term and named conjecture",
+        "prior_credit": "Florentin Smarandache published problem 2068 in 1990. I. Prodanescu and L. Tutescu date his proposal to 1986. T. D. Noe records the case under Tutescu’s name. We follow the positive minimum in A002034. The definition by @bear20252026 in Open Math Agents allows zero."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. Is $S(k+1)\\ne S(k)$ for every positive integer $k$?",
+          "title": "Can consecutive positive integers have the same Kempner value?",
+          "value": "The gap-one case predicts no equality anywhere."
+        },
+        "zh": {
+          "statement": "对正整数 $k$，记 $S(k)$ 为满足 $k\\mid m!$ 的最小正整数 $m$。是否对每个正整数 $k$ 都有 $S(k+1)\\ne S(k)$？",
+          "title": "相邻正整数的 Kempner 函数值能否相同？",
+          "value": "间距为一时，猜想排除所有相等的可能。"
+        }
+      }
+    }
+  }
 }
