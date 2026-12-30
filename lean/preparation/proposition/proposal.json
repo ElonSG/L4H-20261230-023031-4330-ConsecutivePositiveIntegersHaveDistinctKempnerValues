@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Kempner function",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k+n) = S(k)",
+      "id": "divides",
+      "lean_fragment": "a ∣ m.factorial ∧ b ∣ m.factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kempner function",
+      "id": "least",
+      "lean_fragment": "0 < j → j < m → ¬ a ∣ j.factorial ∧ ¬ b ∣ j.factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k)",
+      "id": "start",
+      "lean_fragment": "1 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n=1",
+      "id": "adjacent",
+      "lean_fragment": "¬ sameKempnerValue k (k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c359d4b871aab73a3e190ffc232915417845e9b4",
+  "reading": {
+    "en": {
+      "contribution": "The gap-one case predicts no equality anywhere.",
+      "credit": "Florentin Smarandache published problem 2068 in 1990. I. Prodanescu and L. Tutescu date his proposal to 1986. T. D. Noe records the case under Tutescu’s name. We follow the positive minimum in A002034. The definition by @bear20252026 in Open Math Agents allows zero.",
+      "motivation": "Can consecutive inputs ever first divide the same factorial?",
+      "statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. Is $S(k+1)\\ne S(k)$ for every positive integer $k$?",
+      "title": "Can consecutive positive integers have the same Kempner value?"
+    },
+    "zh": {
+      "contribution": "间距为一时，猜想排除所有相等的可能。",
+      "credit": "Florentin Smarandache 在 1990 年刊出第 2068 题。I. Prodanescu 和 L. Tutescu 记载他于 1986 年提出此题。T. D. Noe 沿用 Tutescu 的名称。这里按 A002034 取最小正下标，Open Math Agents 中 @bear20252026 的定义允许零下标。",
+      "motivation": "相邻的两个正整数能否首次同时整除同一个阶乘？",
+      "statement": "对正整数 $k$，记 $S(k)$ 为满足 $k\\mid m!$ 的最小正整数 $m$。是否对每个正整数 $k$ 都有 $S(k+1)\\ne S(k)$？",
+      "title": "相邻正整数的 Kempner 函数值能否相同？"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-023031-4330-ConsecutivePositiveIntegersHaveDistinctKempnerValues",
+  "review_scope": {
+    "boundary_cases": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+    "correspondence": {
+      "conclusion": "The gap-one case predicts no equality anywhere.",
+      "correspondence": "The first listed count is zero, so the corresponding predicate must fail for every positive starting index.",
+      "definitions": "Equality means that both inputs divide the same factorial and neither divides any factorial of a smaller positive index.",
+      "hypotheses": "The gap is exactly one.",
+      "reviewer": "site-review-mBjhjVvBu3NSq5I3S45pMvPfS6xgbDiGS1t1eYkh3Rw",
+      "scope": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+      "source_statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. Is $S(k+1)\\ne S(k)$ for every positive integer $k$?"
+    },
+    "dependencies": "Mathlib factorials, natural divisibility, finite sets and indexed lists.",
+    "domains": "Positive integers and positive factorial indices.",
+    "nonvacuity": "The positive factorial indices for inputs one and two are one and two.",
+    "preparer": "site-publication-c359d4b871aab73a3e190ffc232915417845e9b4",
+    "reviewer": "site-review-mBjhjVvBu3NSq5I3S45pMvPfS6xgbDiGS1t1eYkh3Rw",
+    "source_sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838",
+    "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Florentin Smarandache"
+    ],
+    "locator": "OEIS A099118, revision 10, lines 2 to 4, first term and named conjecture",
+    "path": "README.md",
+    "prior_credit": "Florentin Smarandache published problem 2068 in 1990. I. Prodanescu and L. Tutescu date his proposal to 1986. T. D. Noe records the case under Tutescu’s name. We follow the positive minimum in A002034. The definition by @bear20252026 in Open Math Agents allows zero.",
+    "revision": "c359d4b871aab73a3e190ffc232915417845e9b4",
+    "sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838"
+  },
+  "source_digest": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838",
+  "sources": {
+    "README.md": {
+      "sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Finset.Card\n\ndef sameKempnerValue (a b : ℕ) : Prop :=\n  ∃ m : ℕ, 0 < m ∧ a ∣ m.factorial ∧ b ∣ m.factorial ∧\n    ∀ j : ℕ, 0 < j → j < m → ¬ a ∣ j.factorial ∧ ¬ b ∣ j.factorial\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k → ¬ sameKempnerValue k (k + 1)\n",
+    "state": "preparing",
+    "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec"
+  },
+  "target_id": "proposition"
+}

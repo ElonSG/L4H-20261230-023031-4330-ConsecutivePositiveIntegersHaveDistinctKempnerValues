@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec",
-      "source": {
-        "revision": "c359d4b871aab73a3e190ffc232915417845e9b4",
-        "path": "README.md",
-        "sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838",
-        "authors": [
-          "Florentin Smarandache"
-        ],
-        "locator": "OEIS A099118, revision 10, lines 2 to 4, first term and named conjecture",
-        "prior_credit": "Florentin Smarandache published problem 2068 in 1990. I. Prodanescu and L. Tutescu date his proposal to 1986. T. D. Noe records the case under Tutescu’s name. We follow the positive minimum in A002034. The definition by @bear20252026 in Open Math Agents allows zero."
-      },
       "reading": {
         "en": {
           "statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. Is $S(k+1)\\ne S(k)$ for every positive integer $k$?",
@@ -35,7 +23,43 @@
           "title": "相邻正整数的 Kempner 函数值能否相同？",
           "value": "间距为一时，猜想排除所有相等的可能。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+        "correspondence": {
+          "conclusion": "The gap-one case predicts no equality anywhere.",
+          "correspondence": "The first listed count is zero, so the corresponding predicate must fail for every positive starting index.",
+          "definitions": "Equality means that both inputs divide the same factorial and neither divides any factorial of a smaller positive index.",
+          "hypotheses": "The gap is exactly one.",
+          "reviewer": "site-review-mBjhjVvBu3NSq5I3S45pMvPfS6xgbDiGS1t1eYkh3Rw",
+          "scope": "Inputs are positive integers and $S(1)=1$. There is no upper limit on the starting index.",
+          "source_statement": "For $k\\ge 1$, let $S(k)$ be the least positive integer $m$ such that $k\\mid m!$. Is $S(k+1)\\ne S(k)$ for every positive integer $k$?"
+        },
+        "dependencies": "Mathlib factorials, natural divisibility, finite sets and indexed lists.",
+        "domains": "Positive integers and positive factorial indices.",
+        "evidence": {
+          "audit_sha256": "1a6b394819ffca5dda85f8467c8b35c7d822e3c2900657c8bdf25ce206c3e181",
+          "owner_pull_request": 1,
+          "proposal_sha256": "504e7b07ef63820c68df897d4b539b87f774bb93ccc3b7423db445039068e802"
+        },
+        "nonvacuity": "The positive factorial indices for inputs one and two are one and two.",
+        "preparer": "site-publication-c359d4b871aab73a3e190ffc232915417845e9b4",
+        "reviewer": "site-review-mBjhjVvBu3NSq5I3S45pMvPfS6xgbDiGS1t1eYkh3Rw",
+        "source_sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838",
+        "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec"
+      },
+      "source": {
+        "authors": [
+          "Florentin Smarandache"
+        ],
+        "locator": "OEIS A099118, revision 10, lines 2 to 4, first term and named conjecture",
+        "path": "README.md",
+        "prior_credit": "Florentin Smarandache published problem 2068 in 1990. I. Prodanescu and L. Tutescu date his proposal to 1986. T. D. Noe records the case under Tutescu’s name. We follow the positive minimum in A002034. The definition by @bear20252026 in Open Math Agents allows zero.",
+        "revision": "c359d4b871aab73a3e190ffc232915417845e9b4",
+        "sha256": "32a4839c8e939a2435bb13c73ed1178e812a85d4eeb9fc3d786589d0eab59838"
+      },
+      "state": "ready",
+      "target_digest": "94e64f590ed7f0019a7265dab3f378670a8182c17593bb7fb9b6147caf2c04ec"
     }
   }
 }
