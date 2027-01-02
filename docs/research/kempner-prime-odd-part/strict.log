@@ -1,0 +1,3 @@
+'KempnerDyadic.prime_part_upper_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempnerDyadic.prime_part_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KempnerDyadic.prime_part_upper_next' depends on axioms: [propext, Classical.choice, Quot.sound]
